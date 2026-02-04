@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 360px;
+      width: 90%;
+    }
+
+    h1 {
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+    }
+
+    .gif {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .photos {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .photos img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- GIF -->
+    <img id="gif"
+         src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MmhmbGpjcnVtaXh1MHc1cDI0cmJ0bGVucXVvZnJxN2FrcmRzNmlwZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/uoMCJXipAJ37eUu4tl/giphy.gif"
+         class="gif">
+
+    <!-- Photos -->
+    <div class="photos">
+      <img src="Babi_1.jpg">
+      <img src="Babi_2.jpg">
+      <img src="Babi_3.jpg">
+    </div>
+
+    <h1 id="question">Will you be my Valentine? 💖</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💘</button>
+    <button id="noBtn" onclick="noClicked()">No 💔</button>
+
+  </div>
+
+  <script>
+    let scale = 1;
+    let noCount = 0;
+
+    const noTexts = [
+      "No 💔",
+      "Are you sure? 😢",
+      "Ayos 🥺",
+      "Inulit pa talaga 😭",
+      "Umay Sayo 💘",
+      "Lungkot nako 😞",
+      "Ano ba malaki nayan oh!!!!!!",
+      "Shet ansaket mo sa pwet",
+      "Aba aba talaga"
+    ];
+
+    const gifs = [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWNubm80azV2cWo3MmFmbncxcHB6emtiM2VmdTRqZ2U4aHBjd3R1cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xTiTnIilwuFFFpf2Cc/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eGxlb205bHhvMHI5dmRmbGppdWltOGNwNWY4dXNrc2VhZzJlNHZldyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/DSyFdYa5BK6Qx1glHa/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzY4YTRkY3RudjI4NThnMHhmeDNiZ3QwcTZzMDVjZmZiN3J2aGczeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MSgJnzNSMGBc6BpGIc/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2MzZGlmYXlnZWVvMGFjZGR2Z3d2d2cwaHU3aGxhNThtZnIyZWM5aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zcPExWkQvQSZ7i2ZME/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmFvaG80OWxoYjhibXFxeTl3ZTN0N2FlNDJ1Mjk0MjBlOWJ6bHlyZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/HogdDoRABVoGI/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWNubm80azV2cWo3MmFmbncxcHB6emtiM2VmdTRqZ2U4aHBjd3R1cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xTiTnIilwuFFFpf2Cc/giphy.gif"
+    ];
+
+    function noClicked() {
+      // Enlarge Yes button
+      scale += 0.2;
+      document.getElementById("yesBtn").style.transform = `scale(${scale})`;
+
+      // Change No button text
+      noCount++;
+      if (noCount < noTexts.length) {
+        document.getElementById("noBtn").innerText = noTexts[noCount];
+      }
+
+      // Change GIF
+      if (noCount < gifs.length) {
+        document.getElementById("gif").src = gifs[noCount];
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="color:white; text-align:center;">
+          <h1>YAY!!! 💕🥰</h1>
+          <p>You just made me the happiest person ever 💖</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
